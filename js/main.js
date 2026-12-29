@@ -9,5 +9,6 @@ getPhotos()
     initFilters(photos);
   })
   .catch(() => {
-    document.querySelector('.pictures__error').classList.remove('hidden');
+    const errorTemplate = document.querySelector('#data-error');
+    errorTemplate.after(errorTemplate.content.cloneNode(true));
   });

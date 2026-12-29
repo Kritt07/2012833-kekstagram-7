@@ -17,9 +17,11 @@
     <section class="img-filters  img-filters--inactive  container">
       <h2 class="img-filters__title  visually-hidden">Фильтр фотографий</h2>
       <form class="img-filters__form" action="index.html" method="get" autocomplete="off">
-        <button type=button class="img-filters__button  img-filters__button--active" id="filter-default">По умолчанию</button>
-        <button type=button class="img-filters__button" id="filter-random">Случайные</button>
-        <button type=button class="img-filters__button" id="filter-discussed">Обсуждаемые</button>
+        <template id="filters">
+          <button type=button class="img-filters__button  img-filters__button--active" id="filter-default">По умолчанию</button>
+          <button type=button class="img-filters__button" id="filter-random">Случайные</button>
+          <button type=button class="img-filters__button" id="filter-discussed">Обсуждаемые</button>
+        </template>
       </form>
     </section>
 
@@ -27,7 +29,9 @@
     <section class="pictures  container">
       <h2 class="pictures__title  visually-hidden">Фотографии других пользователей</h2>
 
-      <p class="pictures__error hidden" role="alert">Не удалось загрузить фотографии. Обновите страницу, чтобы попробовать ещё раз.</p>
+      <template id="data-error">
+        <p class="pictures__error data-error" role="alert">Не удалось загрузить фотографии. Обновите страницу, чтобы попробовать ещё раз.</p>
+      </template>
 
       <!-- Поле для загрузки нового изображения на сайт -->
       <section class="img-upload">
@@ -122,7 +126,7 @@
                     <input type="text" class="text__hashtags" name="hashtags" placeholder="#ХэшТег">
                   </div>
                   <div class="img-upload__field-wrapper">
-                    <textarea class="text__description" name="description" maxlength="140" placeholder="Ваш комментарий..."></textarea>
+                    <textarea class="text__description" name="description" placeholder="Ваш комментарий..."></textarea>
                   </div>
                 </fieldset>
 
@@ -157,7 +161,7 @@
           </div>
 
           <!-- Комментарии к изображению -->
-          <div class="social__comment-count"><span class="comments-shown">5</span> из <span class="comments-count">125</span> комментариев</div>
+          <div class="social__comment-count"><span class="comments-shown social__comment-shown-count">5</span> из <span class="comments-count social__comment-total-count">125</span> комментариев</div>
           <ul class="social__comments">
             <li class="social__comment">
               <img class="social__picture" src="img/avatar-4.svg" alt="Аватар комментатора фотографии" width="35" height="35">
