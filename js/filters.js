@@ -30,6 +30,9 @@ const getFilteredPhotos = (photos, filterId) => {
 };
 
 const initFilters = (photos) => {
+  const template = filters.querySelector('#filters');
+  template.replaceWith(template.content);
+
   const updateThumbnails = debounce((filterId) => {
     renderThumbnails(getFilteredPhotos(photos, filterId));
   });
