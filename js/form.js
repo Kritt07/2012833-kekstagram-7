@@ -1,6 +1,6 @@
 import {sendPhoto} from './api.js';
 import {showMessage} from './message.js';
-import {resetImageEditor} from './image-editor.js';
+import {setImagePreview, resetImageEditor} from './image-editor.js';
 
 const MAX_HASHTAGS = 5;
 const MAX_COMMENT_LENGTH = 140;
@@ -46,11 +46,22 @@ function onDocumentKeydown(evt) {
 }
 
 fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) {
-    overlay.classList.remove('hidden');
-    document.body.classList.add('modal-open');
-    document.addEventListener('keydown', onDocumentKeydown);
+  const file = fileInput.files[0];
+  if (!file) {
+    return;
   }
+  if (!file.type.startsWith('image/')) {
+    fileInput.value = '';
+    fileInput.setCustomValidity('Выберите файл изображения.');
+    fileInput.reportValidity();
+    fileInput.setCustomValidity('');
+    return;
+  }
+
+  setImagePreview(file);
+  overlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', onDocumentKeydown);
 });
 
 form.addEventListener('reset', () => {

@@ -11,6 +11,8 @@ const EFFECTS = {
 
 const form = document.querySelector('.img-upload__form');
 const preview = form.querySelector('.img-upload__preview img');
+const defaultPreview = preview.src;
+const effectPreviews = form.querySelectorAll('.effects__preview');
 const scaleInput = form.querySelector('.scale__control--value');
 const effects = form.querySelector('.effects');
 const effectContainer = form.querySelector('.img-upload__effect-level');
@@ -18,6 +20,18 @@ const effectInput = form.querySelector('.effect-level__value');
 const slider = form.querySelector('.effect-level__slider');
 let currentEffect = null;
 let scale = SCALE_MAX;
+let previewUrl = null;
+
+const setImagePreview = (file) => {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+  previewUrl = file ? URL.createObjectURL(file) : null;
+  preview.src = previewUrl || defaultPreview;
+  effectPreviews.forEach((effect) => {
+    effect.style.backgroundImage = previewUrl ? `url("${previewUrl}")` : '';
+  });
+};
 
 const setScale = (value) => {
   scale = Math.min(SCALE_MAX, Math.max(SCALE_MIN, value));
@@ -51,6 +65,7 @@ const setEffect = (name) => {
 };
 
 const resetImageEditor = () => {
+  setImagePreview(null);
   setScale(SCALE_MAX);
   setEffect('none');
 };
@@ -61,4 +76,4 @@ effects.addEventListener('change', (evt) => setEffect(evt.target.value));
 
 resetImageEditor();
 
-export {resetImageEditor};
+export {setImagePreview, resetImageEditor};
